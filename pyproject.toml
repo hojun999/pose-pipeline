@@ -1,0 +1,30 @@
+[project]
+name = "pose-pipeline"
+version = "0.1.0"
+description = "Real-time video upload -> camera pose + point cloud extraction -> 3DGS pipeline"
+requires-python = ">= 3.10"
+dependencies = [
+    "Pillow",
+    "huggingface_hub",
+    "einops",
+    "safetensors",
+    "opencv-python",
+    "tqdm",
+    "scipy",
+    "torchvision",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]",
+    "python-multipart",
+    "numpy",
+]
+
+[project.optional-dependencies]
+flashinfer = ["flashinfer"]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lingbot_map*"]
